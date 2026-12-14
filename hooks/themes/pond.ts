@@ -1,8 +1,8 @@
-// Block-pixel koi pond. Each terminal cell is an upper half block whose
-// foreground is the top pixel and background the bottom one, so pixels are
-// roughly square and the pond is `columns` x `rows * 2` pixels.
+// Block-pixel koi pond: big koi with wagging tails and flapping fins swim
+// under drifting lily pads and lotus flowers, over slow caustic ripples.
 
-const HALF_BLOCK = 0x2580
+import type { Canvas, Scene } from '../engine/canvas'
+import { mix, noise, rand, shade } from '../engine/util'
 
 type Kind = 'kohaku' | 'sanke' | 'showa' | 'ogon' | 'chagoi'
 const KINDS: Kind[] = ['kohaku', 'sanke', 'showa', 'ogon', 'chagoi', 'kohaku']
@@ -41,76 +41,12 @@ const PAD_VEIN = 0x356b3e
 const LOTUS = 0xe89ab0
 const LOTUS_LIGHT = 0xf6c6d3
 
-// ---------- small helpers ----------
-
-let rngState = 0x9e3779b9
-function rand(): number {
-  rngState = (rngState + 0x6d2b79f5) | 0
-  let t = rngState
-  t = Math.imul(t ^ (t >>> 15), t | 1)
-  t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-}
-
-function hash(x: number, y: number, seed: number): number {
-  let h = (x * 374761393 + y * 668265263 + seed * 2147483647) | 0
-  h = Math.imul(h ^ (h >>> 13), 1274126177)
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296
-}
-
-function noise(x: number, y: number, seed: number): number {
-  const ix = Math.floor(x)
-  const iy = Math.floor(y)
-  const fx = x - ix
-  const fy = y - iy
-  const sx = fx * fx * (3 - 2 * fx)
-  const sy = fy * fy * (3 - 2 * fy)
-  const a = hash(ix, iy, seed)
-  const b = hash(ix + 1, iy, seed)
-  const c = hash(ix, iy + 1, seed)
-  const d = hash(ix + 1, iy + 1, seed)
-  return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy
-}
-
-function mix(a: number, b: number, t: number): number {
-  const r = ((a >> 16) & 255) + ((((b >> 16) & 255) - ((a >> 16) & 255)) * t)
-  const g = ((a >> 8) & 255) + ((((b >> 8) & 255) - ((a >> 8) & 255)) * t)
-  const bl = (a & 255) + (((b & 255) - (a & 255)) * t)
-  return ((r & 255) << 16) | ((g & 255) << 8) | (bl & 255)
-}
-
-function shade(c: number, k: number): number {
-  const r = Math.min(255, Math.round(((c >> 16) & 255) * k))
-  const g = Math.min(255, Math.round(((c >> 8) & 255) * k))
-  const b = Math.min(255, Math.round((c & 255) * k))
-  return (r << 16) | (g << 8) | b
-}
-
-const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
-function base64(bytes: Uint8Array): string {
-  let out = ''
-  let i = 0
-  for (; i + 2 < bytes.length; i += 3) {
-    const n = (bytes[i]! << 16) | (bytes[i + 1]! << 8) | bytes[i + 2]!
-    out += B64[(n >> 18) & 63]! + B64[(n >> 12) & 63]! + B64[(n >> 6) & 63]! + B64[n & 63]!
-  }
-  const rest = bytes.length - i
-  if (rest === 1) {
-    const n = bytes[i]! << 16
-    out += B64[(n >> 18) & 63]! + B64[(n >> 12) & 63]! + '=='
-  } else if (rest === 2) {
-    const n = (bytes[i]! << 16) | (bytes[i + 1]! << 8)
-    out += B64[(n >> 18) & 63]! + B64[(n >> 12) & 63]! + B64[(n >> 6) & 63]! + '='
-  }
-  return out
-}
-
 // ---------- the pond ----------
 
 // How far ahead, in frames, fish look for one another when avoiding overlap.
 const LOOKAHEAD = 70
 
-export class Pond {
+export class Pond implements Scene {
   /** When true, fish steer around one another or turn back instead of overlapping. */
   private readonly avoidOverlap: boolean
 
@@ -123,16 +59,13 @@ export class Pond {
   private frame = 0
   private fish: Fish[] = []
   private pads: Pad[] = []
-  private pixels = new Uint32Array(0)
 
-  resize(columns: number, rows: number): void {
-    const height = rows * 2
+  resize(columns: number, height: number): void {
     if (columns === this.width && height === this.height) {
       return
     }
     this.width = columns
     this.height = height
-    this.pixels = new Uint32Array(columns * height)
     const count = Math.max(2, Math.min(5, Math.round(columns / 40)))
     this.fish = []
     for (let i = 0; i < count; i++) {
@@ -317,7 +250,7 @@ export class Pond {
   }
 
 
-  private step(): void {
+  step(): void {
     this.frame++
     if (this.avoidOverlap) {
       this.avoid()
@@ -438,10 +371,10 @@ export class Pond {
     return -1
   }
 
-  /** Advances one frame and returns the Raster cells for it. */
-  render(): string {
-    this.step()
-    const { width: W, height: H, pixels } = this
+  /** Paints the current frame. */
+  draw(canvas: Canvas): void {
+    const { width: W, height: H } = this
+    const pixels = canvas.pixels
     const out = { s: 0, dy: 0, w: 0 }
     for (let py = 0; py < H; py++) {
       for (let px = 0; px < W; px++) {
@@ -463,16 +396,5 @@ export class Pond {
         pixels[py * W + px] = c
       }
     }
-    const rows = H / 2
-    const words = new Uint32Array(W * rows * 3)
-    let i = 0
-    for (let r = 0; r < rows; r++) {
-      for (let x = 0; x < W; x++) {
-        words[i++] = HALF_BLOCK
-        words[i++] = pixels[r * 2 * W + x]!
-        words[i++] = pixels[(r * 2 + 1) * W + x]!
-      }
-    }
-    return base64(new Uint8Array(words.buffer))
   }
 }

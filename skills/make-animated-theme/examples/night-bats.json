@@ -1,0 +1,57 @@
+{
+  "name": "night-bats",
+  "description": "Bats flapping past a full moon",
+  "sky": { "top": "#0d0b1f", "bottom": "#2b1e46" },
+  "stars": { "color": "#f5e6b8", "density": 0.01 },
+  "ground": { "height": 2, "top": "#1a1426", "bottom": "#0f0b18" },
+  "palette": {
+    "b": "#5a4a80",
+    "B": "#7c6aa6",
+    "e": "#f5c542",
+    "m": "#f5e6b8",
+    "M": "#d9c58f"
+  },
+  "sprites": {
+    "bat": {
+      "ticks": 4,
+      "frames": [
+        [
+          "b...b.b...b",
+          "bb..bBb..bb",
+          ".bbbBeBbbb.",
+          "...bBBBb...",
+          ".....b....."
+        ],
+        [
+          "....b.b....",
+          "....bBb....",
+          "..bbBeBbb..",
+          ".bb.BBB.bb.",
+          "b....b....b"
+        ]
+      ]
+    },
+    "moon": {
+      "frames": [
+        [
+          ".mmm.",
+          "mmmMm",
+          "mmmmm",
+          "mMmmm",
+          ".mmm."
+        ]
+      ]
+    }
+  },
+  "scenery": [{ "sprite": "moon", "place": "sky", "spacing": 400 }],
+  "actors": [
+    {
+      "sprite": "bat",
+      "motion": "fly",
+      "spacing": 30,
+      "speed": [0.35, 0.7],
+      "bob": 2,
+      "variants": [{}, { "b": "#4a3d66", "B": "#6a5a8a", "e": "#e0475b" }]
+    }
+  ]
+}

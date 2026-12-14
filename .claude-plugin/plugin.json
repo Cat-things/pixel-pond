@@ -1,12 +1,42 @@
 {
   "name": "koi-pond",
-  "version": "0.2.0",
-  "description": "Animated block-pixel koi pond above the prompt, in the Salma Koi Classic palette",
+  "version": "0.3.0",
+  "description": "Animated block-pixel band above the prompt: koi pond, cats, dogs, parrots, or your own themes",
+  "author": {
+    "name": "Cat-things",
+    "url": "https://github.com/Cat-things"
+  },
+  "repository": "https://github.com/Cat-things/pixel-pond",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "terminal",
+    "animation",
+    "pixel-art",
+    "koi",
+    "cats",
+    "dogs",
+    "parrots"
+  ],
   "userConfig": {
+    "theme": {
+      "type": "string",
+      "title": "Theme",
+      "description": "Built-in theme shown above the prompt. /koi <name> also switches, including to your own themes",
+      "options": [
+        "pond",
+        "cats",
+        "dogs",
+        "parrots",
+        "pets"
+      ],
+      "default": "pond"
+    },
     "avoidOverlap": {
       "type": "boolean",
-      "title": "Avoid overlap",
-      "description": "Fish swim above or below each other, or turn back, instead of overlapping",
+      "title": "Avoid overlap (pond)",
+      "description": "Koi swim above or below each other, or turn back, instead of overlapping",
       "default": true
     }
   }

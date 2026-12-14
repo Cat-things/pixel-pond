@@ -1,0 +1,48 @@
+{
+  "name": "koi-pond-cli",
+  "version": "0.3.0",
+  "description": "Animated block-pixel koi pond, cats, dogs and parrots for your terminal. Runs beside Codex, Claude Code or any agent.",
+  "type": "module",
+  "bin": {
+    "koi-pond": "dist/koi-pond.mjs"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "esbuild cli/koi-pond.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/koi-pond.mjs --banner:js=\"#!/usr/bin/env node\"",
+    "start": "tsx cli/koi-pond.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p cli/tsconfig.json",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "codex",
+    "claude-code",
+    "terminal",
+    "animation",
+    "pixel-art",
+    "ansi",
+    "koi",
+    "cats",
+    "dogs",
+    "parrots"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cat-things/pixel-pond.git"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

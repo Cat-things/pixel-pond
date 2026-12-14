@@ -1,0 +1,56 @@
+{
+  "name": "garden-snails",
+  "description": "Snails inching across a garden bed, with drifting clouds",
+  "sky": { "top": "#8fd0ea", "bottom": "#d6f0f7" },
+  "ground": { "height": 3, "top": "#6b4a32", "bottom": "#4a3222", "speckle": "#7d5a3e", "speckleDensity": 0.2 },
+  "palette": {
+    "s": "#d39a4a",
+    "S": "#8b5a3c",
+    "g": "#a8d877",
+    "e": "#1c1c24",
+    "c": "#ffffff",
+    "C": "#e3f1f8"
+  },
+  "sprites": {
+    "snail": {
+      "ticks": 12,
+      "frames": [
+        [
+          "......e.e",
+          "..sss.g.g",
+          ".sSsSsgg.",
+          ".sSSSsgg.",
+          "ggggggggg"
+        ],
+        [
+          ".....e.e.",
+          "..sss.g.g",
+          ".sSsSsgg.",
+          ".sSSSsgg.",
+          "gggggggg."
+        ]
+      ]
+    },
+    "cloud": {
+      "frames": [
+        [
+          "...cccc.....",
+          ".cccccccc...",
+          "ccccccccccc.",
+          ".CCCCCCCCC.."
+        ]
+      ]
+    }
+  },
+  "scenery": [{ "sprite": "cloud", "place": "sky", "spacing": 50, "drift": 0.015 }],
+  "actors": [
+    {
+      "sprite": "snail",
+      "motion": "walk",
+      "spacing": 35,
+      "speed": [0.03, 0.07],
+      "turnChance": 0.0005,
+      "variants": [{}, { "s": "#e8c46a", "S": "#b9812f" }, { "s": "#c97a9a", "S": "#8a4a66" }]
+    }
+  ]
+}
