@@ -1,5 +1,5 @@
 {
-  "name": "koi-pond",
+  "name": "pixel-pond",
   "owner": { "name": "Cat-things" },
-  "plugins": [{ "name": "koi-pond", "source": "./" }]
+  "plugins": [{ "name": "pixel-pond", "source": "./" }]
 }

@@ -10,11 +10,11 @@ const STORE_KEY = 'theme'
 
 type Stored = { theme: string; configTheme: string }
 
-// User themes live in ~/.koi-pond/themes and <project>/.koi-pond/themes, one JSON file each.
+// User themes live in ~/.pixel-pond/themes and <project>/.pixel-pond/themes, one JSON file each.
 async function loadUserThemes($: EngineInterface, registry: ThemeRegistry): Promise<void> {
   registry.clear()
   const home = (await $.env.get('HOME')) ?? (await $.env.get('USERPROFILE'))
-  const dirs = [home ? `${home}/.koi-pond/themes` : undefined, '.koi-pond/themes'].filter(
+  const dirs = [home ? `${home}/.pixel-pond/themes` : undefined, '.pixel-pond/themes'].filter(
     (d): d is string => d !== undefined,
   )
   for (const dir of dirs) {
@@ -59,13 +59,13 @@ export const register: Register = (on, options) => {
 
   on('session.start', async ($, e, next) => {
     await $.command.register({
-      name: 'koi',
-      description: 'Animated pond band: toggle it, or /koi <theme>, /koi list, /koi reload',
+      name: 'pond',
+      description: 'Animated pond band: toggle it, or /pond <theme>, /pond list, /pond reload',
     })
 
     await loadUserThemes($, registry)
     const stored = (await $.store.get(STORE_KEY)) as Stored | undefined
-    // A theme picked with /koi wins until the /config option is changed again.
+    // A theme picked with /pond wins until the /config option is changed again.
     if (stored && stored.configTheme === configTheme && registry.has(stored.theme)) {
       useTheme(stored.theme)
     } else if (registry.has(configTheme)) {
@@ -91,7 +91,7 @@ export const register: Register = (on, options) => {
     return next(e)
   })
 
-  on('command.run', { command: 'koi' }, async ($, e) => {
+  on('command.run', { command: 'pond' }, async ($, e) => {
     const arg = e.args.trim().toLowerCase()
 
     if (arg === '' || arg === 'on' || arg === 'off') {
@@ -109,11 +109,11 @@ export const register: Register = (on, options) => {
       for (const { source, problems } of registry.errors) {
         lines.push('', `Skipped ${source}:`, ...problems.slice(0, 8).map(p => `  - ${p}`))
       }
-      lines.push('', 'Switch with /koi <name>. Make your own with the make-animated-theme skill.')
+      lines.push('', 'Switch with /pond <name>. Make your own with the make-animated-theme skill.')
       return { text: lines.join('\n') }
     }
     if (!registry.has(arg)) {
-      return { text: `No theme named "${arg}". Run /koi list to see them.` }
+      return { text: `No theme named "${arg}". Run /pond list to see them.` }
     }
     useTheme(arg)
     isVisible = true

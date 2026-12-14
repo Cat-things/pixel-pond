@@ -1,4 +1,4 @@
-// Standalone renderer: draws any koi-pond theme in a plain terminal, so it
+// Standalone renderer: draws any pixel-pond theme in a plain terminal, so it
 // runs beside Codex, Gemini CLI, aider, or any other agent in a split pane.
 
 import { spawnSync } from 'node:child_process'
@@ -11,18 +11,18 @@ import { Canvas, toAnsi } from '../hooks/engine/canvas'
 import { validateSpec } from '../hooks/engine/spec'
 import { DEFAULT_THEME, ThemeRegistry } from '../hooks/themes'
 
-const VERSION = '0.3.0'
+const VERSION = '0.4.0'
 const SELF = fileURLToPath(import.meta.url)
 
-const HELP = `koi-pond ${VERSION}: animated pixel-art band for any terminal
+const HELP = `pixel-pond ${VERSION}: animated pixel-art band for any terminal
 
 Usage
-  koi-pond [theme]              animate a theme in this terminal (q quits)
-  koi-pond split [theme]        open the animation in a new pane below (tmux, Windows Terminal, WezTerm)
-  koi-pond list                 list built-in and user themes
-  koi-pond validate <file>      check a theme JSON file and report problems
-  koi-pond frame [theme]        print one frame and exit (for screenshots and READMEs)
-  koi-pond install-skill [codex|claude]
+  pixel-pond [theme]              animate a theme in this terminal (q quits)
+  pixel-pond split [theme]        open the animation in a new pane below (tmux, Windows Terminal, WezTerm)
+  pixel-pond list                 list built-in and user themes
+  pixel-pond validate <file>      check a theme JSON file and report problems
+  pixel-pond frame [theme]        print one frame and exit (for screenshots and READMEs)
+  pixel-pond install-skill [codex|claude]
                                 copy the make-animated-theme skill to Codex (~/.agents/skills)
                                 or Claude Code (~/.claude/skills)
 
@@ -35,7 +35,7 @@ Options
 Keys while animating
   q / ctrl+c quit, n next theme, space pause
 
-User themes are read from ~/.koi-pond/themes/*.json and ./.koi-pond/themes/*.json.`
+User themes are read from ~/.pixel-pond/themes/*.json and ./.pixel-pond/themes/*.json.`
 
 type Args = { command: string; positional: string[]; flags: Map<string, string> }
 
@@ -58,7 +58,7 @@ function parseArgs(argv: string[]): Args {
 
 function loadRegistry(): ThemeRegistry {
   const registry = new ThemeRegistry()
-  for (const dir of [join(homedir(), '.koi-pond', 'themes'), resolve('.koi-pond', 'themes')]) {
+  for (const dir of [join(homedir(), '.pixel-pond', 'themes'), resolve('.pixel-pond', 'themes')]) {
     if (!existsSync(dir)) continue
     for (const name of readdirSync(dir)) {
       if (!name.endsWith('.json')) continue
@@ -70,7 +70,7 @@ function loadRegistry(): ThemeRegistry {
 }
 
 function fail(message: string): never {
-  process.stderr.write(`koi-pond: ${message}\n`)
+  process.stderr.write(`pixel-pond: ${message}\n`)
   process.exit(1)
 }
 
@@ -85,7 +85,7 @@ function pickTheme(registry: ThemeRegistry, args: Args): string {
     return name
   }
   const name = args.positional[0] ?? DEFAULT_THEME
-  if (!registry.has(name)) fail(`no theme named "${name}". Run "koi-pond list".`)
+  if (!registry.has(name)) fail(`no theme named "${name}". Run "pixel-pond list".`)
   return name
 }
 
@@ -101,7 +101,7 @@ function list(): void {
 }
 
 function validate(file: string | undefined): void {
-  if (!file) fail('usage: koi-pond validate <theme.json>')
+  if (!file) fail('usage: pixel-pond validate <theme.json>')
   let raw: unknown
   try {
     raw = JSON.parse(readFileSync(file, 'utf8'))
@@ -207,7 +207,7 @@ function split(args: Args): void {
     process.stdout.write(
       'No supported multiplexer found (tmux, Windows Terminal, WezTerm).\n' +
         'Open a second pane yourself and run:\n\n' +
-        `  koi-pond ${theme} --rows ${rows}\n`,
+        `  pixel-pond ${theme} --rows ${rows}\n`,
     )
     return
   }

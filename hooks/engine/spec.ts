@@ -51,7 +51,7 @@ export type Scenery = {
 }
 
 export type ThemeSpec = {
-  /** Lower-case id used by `/koi <name>` and the CLI. */
+  /** Lower-case id used by `/pond <name>` and the CLI. */
   name: string
   description?: string
   sky: { top: Color; bottom: Color }

@@ -1,6 +1,6 @@
 {
-  "name": "koi-pond",
-  "version": "0.3.0",
+  "name": "pixel-pond",
+  "version": "0.4.0",
   "description": "Animated block-pixel band above the prompt: koi pond, cats, dogs, parrots, or your own themes",
   "author": {
     "name": "Cat-things",
@@ -23,7 +23,7 @@
     "theme": {
       "type": "string",
       "title": "Theme",
-      "description": "Built-in theme shown above the prompt. /koi <name> also switches, including to your own themes",
+      "description": "Built-in theme shown above the prompt. /pond <name> also switches, including to your own themes",
       "options": [
         "pond",
         "cats",

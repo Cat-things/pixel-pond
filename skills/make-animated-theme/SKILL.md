@@ -1,13 +1,13 @@
 ---
 name: make-animated-theme
-description: Create a custom animated pixel-art theme for koi-pond (the animated band above the Claude Code prompt, or the koi-pond terminal renderer used beside Codex and other agents). Use when the user wants their own animated scene, new animals or creatures, a different background, or to edit, fix or preview a koi-pond theme JSON file.
+description: Create a custom animated pixel-art theme for pixel-pond (the animated band above the Claude Code prompt, or the pixel-pond terminal renderer used beside Codex and other agents). Use when the user wants their own animated scene, new animals or creatures, a different background, or to edit, fix or preview a pixel-pond theme JSON file.
 ---
 
-# Make an animated koi-pond theme
+# Make an animated pixel-pond theme
 
 A theme is one JSON file: a background, a palette of one-character color keys,
 pixel-art sprites drawn with those keys, and the actors and scenery that use them.
-The same file runs in the Claude Code mod and in the `koi-pond` terminal renderer.
+The same file runs in the Claude Code mod and in the `pixel-pond` terminal renderer.
 
 ## Workflow
 
@@ -17,18 +17,18 @@ The same file runs in the Claude Code mod and in the `koi-pond` terminal rendere
    need contrast against the sky and ground behind them (a black cat vanishes on a
    night sky; give it a lighter gray).
 3. **Draw the sprites** (rules below). Draw every frame at the same size.
-4. **Write the file** to `~/.koi-pond/themes/<name>.json` (all projects) or
-   `.koi-pond/themes/<name>.json` (this project only). The file name doesn't matter;
+4. **Write the file** to `~/.pixel-pond/themes/<name>.json` (all projects) or
+   `.pixel-pond/themes/<name>.json` (this project only). The file name doesn't matter;
    the `name` field is the theme's id.
 5. **Validate** and fix every problem it reports:
-   `koi-pond validate <file>` (or `npx koi-pond-cli validate <file>`).
-6. **Preview** one frame in the terminal: `koi-pond frame --file <file>` (add
+   `pixel-pond validate <file>` (or `npx pixel-pond validate <file>`).
+6. **Preview** one frame in the terminal: `pixel-pond frame --file <file>` (add
    `--frames 400` to see actors that start off-screen). Look at the output, and
    fix shapes that don't read well.
 7. **Use it.**
-   - Claude Code: `/koi reload`, then `/koi <name>`.
-   - Codex or any other terminal: `koi-pond <name>` in a split pane, or
-     `koi-pond split <name>` to open the pane for you.
+   - Claude Code: `/pond reload`, then `/pond <name>`.
+   - Codex or any other terminal: `pixel-pond <name>` in a split pane, or
+     `pixel-pond split <name>` to open the pane for you.
 
 ## The canvas
 
@@ -70,7 +70,7 @@ Repeating a frame in the list makes it last longer (`[sit, sit, sit, blink]`).
 ```jsonc
 {
   "name": "my-theme",               // lower-case letters, digits, dashes; max 32
-  "description": "One line shown in /koi list",
+  "description": "One line shown in /pond list",
   "sky": { "top": "#0b1026", "bottom": "#2a3366" },   // vertical gradient
   "stars": { "color": "#f5d58a", "density": 0.012 },  // optional twinkling pixels in the sky
   "ground": {                       // optional strip along the bottom
@@ -113,7 +113,7 @@ Repeating a frame in the list makes it last longer (`[sit, sit, sit, blink]`).
 - `examples/night-bats.json`: flyers with a 2-frame flap, moon, stars.
 - `examples/garden-snails.json`: slow walkers, textured ground, drifting clouds.
 - The built-in `cats`, `dogs`, `parrots` and `pets` themes are in
-  `hooks/themes/animals.ts` of the koi-pond repository, written in this same format
+  `hooks/themes/animals.ts` of the pixel-pond repository, written in this same format
   (built with small helper functions, since they're TypeScript). Read them for a
   full walk cycle with a rest sprite.
 

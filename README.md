@@ -1,4 +1,4 @@
-# koi-pond
+# pixel-pond
 
 Animated block-pixel scenes for your coding agent's terminal: koi gliding under lily
 pads, cats strolling across a moonlit roof, dogs trotting through a park, parrots
@@ -30,7 +30,7 @@ a skill that works in both Claude Code and Codex.
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install koi-pond --marketplace Cat-things/pixel-pond
+/plugin install pixel-pond --marketplace Cat-things/pixel-pond
 ```
 
 Answer `y` to add the marketplace, then pick a scope (user scope is first). The band
@@ -38,10 +38,10 @@ appears above the prompt right away.
 
 | Command | What it does |
 | --- | --- |
-| `/koi` | Hide or show the band |
-| `/koi cats` | Switch theme (remembered across sessions) |
-| `/koi list` | List built-in and custom themes, and any custom theme that failed to load |
-| `/koi reload` | Re-read your custom theme files |
+| `/pond` | Hide or show the band |
+| `/pond cats` | Switch theme (remembered across sessions) |
+| `/pond list` | List built-in and custom themes, and any custom theme that failed to load |
+| `/pond reload` | Re-read your custom theme files |
 
 Collapsing the band (`ctrl+x ctrl+a`) pauses the animation. Set the default theme,
 and whether koi avoid overlapping, from the plugin's row in `/config`.
@@ -51,42 +51,42 @@ and whether koi avoid overlapping, from the plugin's row in `/config`.
 The same themes run as a standalone renderer (Node 20+):
 
 ```sh
-npx koi-pond-cli cats            # animate in this terminal (q quits, n next theme, space pause)
-npx koi-pond-cli split parrots   # open it in a pane below, then run codex in the original pane
+npx pixel-pond cats            # animate in this terminal (q quits, n next theme, space pause)
+npx pixel-pond split parrots   # open it in a pane below, then run codex in the original pane
 ```
 
 `split` works in tmux, Windows Terminal and WezTerm. Elsewhere, open a second pane
-yourself and run `npx koi-pond-cli <theme> --rows 9`.
+yourself and run `npx pixel-pond <theme> --rows 9`.
 
 Install it globally to drop the `npx`:
 
 ```sh
-npm install -g koi-pond-cli
-koi-pond split dogs && codex
+npm install -g pixel-pond
+pixel-pond split dogs && codex
 ```
 
 | Command | What it does |
 | --- | --- |
-| `koi-pond [theme]` | Animate a theme (`--rows`, `--fps`, `--file theme.json`) |
-| `koi-pond split [theme]` | Open the animation in a new pane below |
-| `koi-pond list` | List themes |
-| `koi-pond validate <file>` | Check a theme file and explain every problem |
-| `koi-pond frame [theme]` | Print one frame and exit (screenshots, READMEs, MOTDs) |
-| `koi-pond install-skill [codex\|claude]` | Install the theme-making skill |
+| `pixel-pond [theme]` | Animate a theme (`--rows`, `--fps`, `--file theme.json`) |
+| `pixel-pond split [theme]` | Open the animation in a new pane below |
+| `pixel-pond list` | List themes |
+| `pixel-pond validate <file>` | Check a theme file and explain every problem |
+| `pixel-pond frame [theme]` | Print one frame and exit (screenshots, READMEs, MOTDs) |
+| `pixel-pond install-skill [codex\|claude]` | Install the theme-making skill |
 
 ## Make your own theme
 
 A theme is one JSON file: a sky, an optional ground, a palette, pixel-art sprites
 drawn with one character per pixel, and the actors that walk, fly or swim with them.
-Drop it in `~/.koi-pond/themes/` (or `.koi-pond/themes/` in a project) and it shows
+Drop it in `~/.pixel-pond/themes/` (or `.pixel-pond/themes/` in a project) and it shows
 up in both Claude Code and the CLI.
 
 The **make-animated-theme** skill walks your agent through designing one: picking a
 palette, drawing walk cycles and wing flaps, validating, and previewing.
 
-- **Claude Code:** it comes with the plugin. Ask *"make me a koi-pond theme with
+- **Claude Code:** it comes with the plugin. Ask *"make me a pixel-pond theme with
   frogs hopping on lily pads"*.
-- **Codex:** run `npx koi-pond-cli install-skill codex` once, then ask Codex the same.
+- **Codex:** run `npx pixel-pond install-skill codex` once, then ask Codex the same.
 
 A tiny theme looks like this (see
 [`skills/make-animated-theme/examples`](skills/make-animated-theme/examples) for full
@@ -120,7 +120,7 @@ npm install
 npm test              # theme validation and rendering tests
 npm run typecheck     # the Claude Code mod and the CLI
 npm start -- cats     # run the CLI from source
-npm run build         # bundle dist/koi-pond.mjs
+npm run build         # bundle dist/pixel-pond.mjs
 claude --plugin-dir . # load the mod from this folder
 ```
 
@@ -128,7 +128,7 @@ claude --plugin-dir . # load the mod from this folder
   engine, shared by the mod and the CLI.
 - `hooks/themes/`: the koi pond (procedural), the animal themes, and the registry.
 - `hooks/register.tsx`: the Claude Code mod.
-- `cli/koi-pond.ts`: the standalone renderer.
+- `cli/pixel-pond.ts`: the standalone renderer.
 - `skills/make-animated-theme/`: the theme-making skill.
 
 Contributions welcome, especially new animals. Good first issues are labeled
